@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>카카오 리빙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 스플래시 화면 -->
+        <div id="splash-screen" class="screen active">
+            <div class="splash-content">
+                <div class="splash-logo">🏠</div>
+                <h1>카카오 리빙</h1>
+                <p>주거의 모든 것을 하나로</p>
+                <div class="splash-loader"></div>
+            </div>
+        </div>
+
+        <!-- 로그인 화면 -->
+        <div id="login-screen" class="screen">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="login-logo">🏠</div>
+                    <h1>카카오 리빙</h1>
+                    <p>카카오 계정으로 시작하세요</p>
+                </div>
+                <div class="login-form">
+                    <div class="user-type-selector">
+                        <button class="user-type-btn active" data-type="tenant">
+                            <span class="type-icon">🧑</span>
+                            <span class="type-label">임차인</span>
+                            <span class="type-desc">월세 납부 & 생활관리</span>
+                        </button>
+                        <button class="user-type-btn" data-type="landlord">
+                            <span class="type-icon">🏢</span>
+                            <span class="type-label">임대인</span>
+                            <span class="type-desc">건물 & 세입자 관리</span>
+                        </button>
+                    </div>
+                    <button class="kakao-login-btn" onclick="handleLogin()">
+                        <span class="kakao-icon">💬</span>
+                        카카오 계정으로 로그인
+                    </button>
+                    <div class="login-divider">
+                        <span>또는</span>
+                    </div>
+                    <button class="demo-login-btn" onclick="handleDemoLogin()">
+                        데모로 체험하기
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 임차인 메인 화면 -->
+        <div id="tenant-home" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <span class="header-greeting">안녕하세요, <strong>김민수</strong>님</span>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" onclick="showNotifications()">🔔<span class="badge">3</span></button>
+                    <button class="icon-btn" onclick="navigate('settings')">⚙️</button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- 이번 달 월세 카드 -->
+                <section class="rent-card">
+                    <div class="rent-header">
+                        <span class="rent-label">이번 달 월세</span>
+                        <span class="rent-status pending">납부 예정</span>
+                    </div>
+                    <div class="rent-amount">
+                        <span class="currency">₩</span>
+                        <span class="amount">750,000</span>
+                    </div>
+                    <div class="rent-details">
+                        <div class="detail-item">
+                            <span class="detail-label">납부일</span>
+                            <span class="detail-value">2025년 1월 25일</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">관리비</span>
+                            <span class="detail-value">₩80,000</span>
+                        </div>
+                    </div>
+                    <button class="pay-btn" onclick="navigate('payment')">
+                        월세 납부하기
+                    </button>
+                </section>
+
+                <!-- 계약 정보 요약 -->
+                <section class="contract-summary" onclick="navigate('contract')">
+                    <div class="summary-header">
+                        <span class="summary-icon">📋</span>
+                        <span class="summary-title">내 계약 정보</span>
+                        <span class="arrow">›</span>
+                    </div>
+                    <div class="summary-content">
+                        <div class="contract-address">서울시 강남구 역삼동 123-45</div>
+                        <div class="contract-period">2024.03.01 ~ 2026.02.28</div>
+                        <div class="contract-remaining">
+                            <span class="remaining-label">남은 계약기간</span>
+                            <span class="remaining-value">13개월 22일</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 보증금 안전 모니터링 -->
+                <section class="safety-monitor" onclick="navigate('safety')">
+                    <div class="monitor-header">
+                        <span class="monitor-icon">🛡️</span>
+                        <span class="monitor-title">보증금 안전</span>
+                        <span class="safety-badge safe">안전</span>
+                    </div>
+                    <div class="monitor-content">
+                        <div class="monitor-item">
+                            <span class="item-label">등기부등본 상태</span>
+                            <span class="item-value safe">이상 없음</span>
+                        </div>
+                        <div class="monitor-item">
+                            <span class="item-label">마지막 확인</span>
+                            <span class="item-value">오늘 09:00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 퀵 메뉴 -->
+                <section class="quick-menu">
+                    <h3>빠른 메뉴</h3>
+                    <div class="menu-grid">
+                        <button class="menu-item" onclick="navigate('repair')">
+                            <span class="menu-icon">🔧</span>
+                            <span class="menu-label">수리 요청</span>
+                        </button>
+                        <button class="menu-item" onclick="navigate('services')">
+                            <span class="menu-icon">🧹</span>
+                            <span class="menu-label">생활 서비스</span>
+                        </button>
+                        <button class="menu-item" onclick="navigate('payment-history')">
+                            <span class="menu-icon">📊</span>
+                            <span class="menu-label">납부 내역</span>
+                        </button>
+                        <button class="menu-item" onclick="navigate('chat')">
+                            <span class="menu-icon">💬</span>
+                            <span class="menu-label">임대인 채팅</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 알림 섹션 -->
+                <section class="notifications-preview">
+                    <h3>최근 알림</h3>
+                    <div class="notification-list">
+                        <div class="notification-item">
+                            <span class="noti-icon">💰</span>
+                            <div class="noti-content">
+                                <p class="noti-text">월세 납부일이 5일 남았습니다</p>
+                                <span class="noti-time">2시간 전</span>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <span class="noti-icon">🛡️</span>
+                            <div class="noti-content">
+                                <p class="noti-text">등기부등본 정기 확인 완료</p>
+                                <span class="noti-time">오늘 09:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- 하단 네비게이션 -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" onclick="navigate('tenant-home')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">홈</span>
+                </button>
+                <button class="nav-item" onclick="navigate('payment')">
+                    <span class="nav-icon">💳</span>
+                    <span class="nav-label">납부</span>
+                </button>
+                <button class="nav-item" onclick="navigate('contract')">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">계약</span>
+                </button>
+                <button class="nav-item" onclick="navigate('services')">
+                    <span class="nav-icon">🛠️</span>
+                    <span class="nav-label">서비스</span>
+                </button>
+                <button class="nav-item" onclick="navigate('mypage')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">MY</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- 임대인 메인 화면 -->
+        <div id="landlord-home" class="screen">
+            <header class="app-header landlord">
+                <div class="header-left">
+                    <span class="header-greeting">안녕하세요, <strong>박건물</strong>님</span>
+                    <span class="verified-badge">✓ 인증된 임대인</span>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" onclick="showNotifications()">🔔<span class="badge">5</span></button>
+                    <button class="icon-btn" onclick="navigate('settings')">⚙️</button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- 건물 현황 대시보드 -->
+                <section class="building-dashboard">
+                    <h3>내 건물 현황</h3>
+                    <div class="building-selector">
+                        <button class="building-btn active">역삼 빌딩</button>
+                        <button class="building-btn">강남 오피스텔</button>
+                        <button class="building-btn add">+ 추가</button>
+                    </div>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <span class="stat-value">12</span>
+                            <span class="stat-label">총 세대</span>
+                        </div>
+                        <div class="stat-card success">
+                            <span class="stat-value">10</span>
+                            <span class="stat-label">입금 완료</span>
+                        </div>
+                        <div class="stat-card warning">
+                            <span class="stat-value">2</span>
+                            <span class="stat-label">미납</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value">0</span>
+                            <span class="stat-label">공실</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 이번 달 수익 -->
+                <section class="revenue-card">
+                    <div class="revenue-header">
+                        <span class="revenue-label">이번 달 예상 수익</span>
+                        <span class="revenue-month">2025년 1월</span>
+                    </div>
+                    <div class="revenue-amount">
+                        <span class="currency">₩</span>
+                        <span class="amount">8,500,000</span>
+                    </div>
+                    <div class="revenue-breakdown">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">입금 완료</span>
+                            <span class="breakdown-value success">₩7,100,000</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">미수금</span>
+                            <span class="breakdown-value warning">₩1,400,000</span>
+                        </div>
+                    </div>
+                    <button class="detail-btn" onclick="navigate('landlord-revenue')">
+                        상세 내역 보기
+                    </button>
+                </section>
+
+                <!-- 세입자 현황 -->
+                <section class="tenant-list-section">
+                    <div class="section-header">
+                        <h3>세입자 현황</h3>
+                        <button class="view-all-btn" onclick="navigate('landlord-tenants')">전체보기</button>
+                    </div>
+                    <div class="tenant-list">
+                        <div class="tenant-item unpaid" onclick="navigate('tenant-detail', {id: 1})">
+                            <div class="tenant-info">
+                                <span class="room-number">101호</span>
+                                <span class="tenant-name">김민수</span>
+                            </div>
+                            <div class="tenant-status">
+                                <span class="rent-amount">₩750,000</span>
+                                <span class="status-badge unpaid">미납</span>
+                            </div>
+                        </div>
+                        <div class="tenant-item unpaid" onclick="navigate('tenant-detail', {id: 2})">
+                            <div class="tenant-info">
+                                <span class="room-number">205호</span>
+                                <span class="tenant-name">이영희</span>
+                            </div>
+                            <div class="tenant-status">
+                                <span class="rent-amount">₩650,000</span>
+                                <span class="status-badge unpaid">미납</span>
+                            </div>
+                        </div>
+                        <div class="tenant-item paid" onclick="navigate('tenant-detail', {id: 3})">
+                            <div class="tenant-info">
+                                <span class="room-number">102호</span>
+                                <span class="tenant-name">박철수</span>
+                            </div>
+                            <div class="tenant-status">
+                                <span class="rent-amount">₩800,000</span>
+                                <span class="status-badge paid">완료</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 계약 관리 알림 -->
+                <section class="contract-alerts">
+                    <h3>계약 알림</h3>
+                    <div class="alert-list">
+                        <div class="alert-item expiring">
+                            <span class="alert-icon">📅</span>
+                            <div class="alert-content">
+                                <p class="alert-title">계약 만료 예정</p>
+                                <p class="alert-detail">301호 김철수 - 30일 후 만료</p>
+                            </div>
+                            <button class="alert-action">갱신 요청</button>
+                        </div>
+                        <div class="alert-item repair">
+                            <span class="alert-icon">🔧</span>
+                            <div class="alert-content">
+                                <p class="alert-title">수리 요청</p>
+                                <p class="alert-detail">102호 - 보일러 점검 요청</p>
+                            </div>
+                            <button class="alert-action">확인</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 퀵 메뉴 -->
+                <section class="quick-menu landlord">
+                    <div class="menu-grid">
+                        <button class="menu-item" onclick="navigate('landlord-contracts')">
+                            <span class="menu-icon">📋</span>
+                            <span class="menu-label">계약 관리</span>
+                        </button>
+                        <button class="menu-item" onclick="navigate('landlord-repairs')">
+                            <span class="menu-icon">🔧</span>
+                            <span class="menu-label">수리 관리</span>
+                        </button>
+                        <button class="menu-item" onclick="navigate('landlord-analytics')">
+                            <span class="menu-icon">📊</span>
+                            <span class="menu-label">수익 분석</span>
+                        </button>
+                        <button class="menu-item" onclick="navigate('landlord-insurance')">
+                            <span class="menu-icon">🛡️</span>
+                            <span class="menu-label">보험/안전</span>
+                        </button>
+                    </div>
+                </section>
+            </main>
+
+            <!-- 하단 네비게이션 -->
+            <nav class="bottom-nav landlord">
+                <button class="nav-item active" onclick="navigate('landlord-home')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">홈</span>
+                </button>
+                <button class="nav-item" onclick="navigate('landlord-tenants')">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">세입자</span>
+                </button>
+                <button class="nav-item" onclick="navigate('landlord-revenue')">
+                    <span class="nav-icon">💰</span>
+                    <span class="nav-label">수익</span>
+                </button>
+                <button class="nav-item" onclick="navigate('landlord-contracts')">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">계약</span>
+                </button>
+                <button class="nav-item" onclick="navigate('landlord-mypage')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">MY</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- 월세 납부 화면 -->
+        <div id="payment-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2>월세 납부</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <main class="main-content payment-content">
+                <section class="payment-info">
+                    <div class="payment-month">2025년 1월 월세</div>
+                    <div class="payment-address">서울시 강남구 역삼동 123-45</div>
+                </section>
+
+                <section class="payment-breakdown">
+                    <h3>납부 상세</h3>
+                    <div class="breakdown-list">
+                        <div class="breakdown-row">
+                            <span class="row-label">월세</span>
+                            <span class="row-value">₩750,000</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="row-label">관리비</span>
+                            <span class="row-value">₩80,000</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <span class="row-label">공과금</span>
+                            <span class="row-value">₩45,000</span>
+                        </div>
+                        <div class="breakdown-row total">
+                            <span class="row-label">총 납부금액</span>
+                            <span class="row-value">₩875,000</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="payment-method">
+                    <h3>결제 수단</h3>
+                    <div class="method-list">
+                        <label class="method-item active">
+                            <input type="radio" name="payment-method" value="kakao" checked>
+                            <span class="method-icon">💳</span>
+                            <div class="method-info">
+                                <span class="method-name">카카오페이</span>
+                                <span class="method-desc">잔액: ₩1,234,500</span>
+                            </div>
+                            <span class="method-check">✓</span>
+                        </label>
+                        <label class="method-item">
+                            <input type="radio" name="payment-method" value="card">
+                            <span class="method-icon">💳</span>
+                            <div class="method-info">
+                                <span class="method-name">신용카드</span>
+                                <span class="method-desc">삼성카드 ****1234</span>
+                            </div>
+                            <span class="method-check">✓</span>
+                        </label>
+                        <label class="method-item">
+                            <input type="radio" name="payment-method" value="bank">
+                            <span class="method-icon">🏦</span>
+                            <div class="method-info">
+                                <span class="method-name">계좌이체</span>
+                                <span class="method-desc">국민은행 ****5678</span>
+                            </div>
+                            <span class="method-check">✓</span>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="payment-options">
+                    <label class="option-item">
+                        <input type="checkbox" id="auto-pay">
+                        <span class="option-text">매월 자동 납부 설정</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="split-pay">
+                        <span class="option-text">분할 결제 (3개월 무이자)</span>
+                    </label>
+                </section>
+
+                <button class="submit-btn" onclick="processPayment()">
+                    ₩875,000 납부하기
+                </button>
+            </main>
+        </div>
+
+        <!-- 계약 관리 화면 -->
+        <div id="contract-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2>계약 정보</h2>
+                <button class="icon-btn">📄</button>
+            </header>
+
+            <main class="main-content">
+                <section class="contract-card">
+                    <div class="contract-status-bar">
+                        <span class="status-icon">📋</span>
+                        <span class="status-text">계약 진행 중</span>
+                        <span class="remaining-days">D-408</span>
+                    </div>
+
+                    <div class="contract-detail-list">
+                        <div class="detail-row">
+                            <span class="detail-label">계약 종류</span>
+                            <span class="detail-value">월세</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">주소</span>
+                            <span class="detail-value">서울시 강남구 역삼동 123-45<br>역삼 오피스텔 501호</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">계약 기간</span>
+                            <span class="detail-value">2024.03.01 ~ 2026.02.28</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">보증금</span>
+                            <span class="detail-value highlight">₩10,000,000</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">월세</span>
+                            <span class="detail-value">₩750,000</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">관리비</span>
+                            <span class="detail-value">₩80,000</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">납부일</span>
+                            <span class="detail-value">매월 25일</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="landlord-info-section">
+                    <h3>임대인 정보</h3>
+                    <div class="landlord-card">
+                        <div class="landlord-profile">
+                            <div class="profile-avatar">🏢</div>
+                            <div class="profile-info">
+                                <span class="landlord-name">박건물 <span class="verified">✓ 인증됨</span></span>
+                                <span class="landlord-contact">010-****-5678</span>
+                            </div>
+                        </div>
+                        <button class="chat-btn" onclick="navigate('chat')">
+                            💬 채팅하기
+                        </button>
+                    </div>
+                </section>
+
+                <section class="contract-documents">
+                    <h3>계약 서류</h3>
+                    <div class="document-list">
+                        <button class="document-item">
+                            <span class="doc-icon">📄</span>
+                            <span class="doc-name">임대차계약서</span>
+                            <span class="doc-action">보기</span>
+                        </button>
+                        <button class="document-item">
+                            <span class="doc-icon">📄</span>
+                            <span class="doc-name">확정일자 증명</span>
+                            <span class="doc-action">보기</span>
+                        </button>
+                        <button class="document-item">
+                            <span class="doc-icon">📄</span>
+                            <span class="doc-name">등기부등본</span>
+                            <span class="doc-action">보기</span>
+                        </button>
+                    </div>
+                </section>
+
+                <div class="contract-actions">
+                    <button class="action-btn secondary">계약 갱신 문의</button>
+                    <button class="action-btn primary">계약서 다운로드</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- 보증금 안전 모니터링 화면 -->
+        <div id="safety-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2>보증금 안전</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <main class="main-content">
+                <section class="safety-status-card">
+                    <div class="safety-icon-large safe">🛡️</div>
+                    <h3 class="safety-title">보증금이 안전합니다</h3>
+                    <p class="safety-desc">등기부등본에 이상이 없습니다</p>
+                    <div class="last-check">마지막 확인: 오늘 09:00</div>
+                </section>
+
+                <section class="monitoring-details">
+                    <h3>모니터링 상세</h3>
+                    <div class="monitor-list">
+                        <div class="monitor-row safe">
+                            <span class="monitor-icon">✓</span>
+                            <div class="monitor-info">
+                                <span class="monitor-label">소유권 변동</span>
+                                <span class="monitor-value">변동 없음</span>
+                            </div>
+                        </div>
+                        <div class="monitor-row safe">
+                            <span class="monitor-icon">✓</span>
+                            <div class="monitor-info">
+                                <span class="monitor-label">근저당 설정</span>
+                                <span class="monitor-value">기존 1건 (국민은행)</span>
+                            </div>
+                        </div>
+                        <div class="monitor-row safe">
+                            <span class="monitor-icon">✓</span>
+                            <div class="monitor-info">
+                                <span class="monitor-label">가압류/압류</span>
+                                <span class="monitor-value">없음</span>
+                            </div>
+                        </div>
+                        <div class="monitor-row safe">
+                            <span class="monitor-icon">✓</span>
+                            <div class="monitor-info">
+                                <span class="monitor-label">전입신고 순위</span>
+                                <span class="monitor-value">1순위 확보</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="deposit-protection">
+                    <h3>보증금 보호 현황</h3>
+                    <div class="protection-card">
+                        <div class="protection-row">
+                            <span class="protection-label">보증금</span>
+                            <span class="protection-value">₩10,000,000</span>
+                        </div>
+                        <div class="protection-row">
+                            <span class="protection-label">선순위 채권</span>
+                            <span class="protection-value">₩150,000,000</span>
+                        </div>
+                        <div class="protection-row">
+                            <span class="protection-label">건물 시세</span>
+                            <span class="protection-value">₩350,000,000</span>
+                        </div>
+                        <div class="protection-bar">
+                            <div class="bar-fill" style="width: 45%"></div>
+                            <span class="bar-label">담보 여력 충분</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="insurance-info">
+                    <h3>보증보험 안내</h3>
+                    <div class="insurance-card">
+                        <div class="insurance-icon">🏥</div>
+                        <div class="insurance-content">
+                            <h4>카카오페이 전세보증보험</h4>
+                            <p>보증금 미반환 시 최대 100% 보장</p>
+                            <span class="insurance-price">월 ₩8,500부터</span>
+                        </div>
+                        <button class="insurance-btn">가입하기</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- 수리 요청 화면 -->
+        <div id="repair-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2>수리 요청</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <main class="main-content">
+                <section class="repair-history">
+                    <h3>진행 중인 요청</h3>
+                    <div class="repair-item active">
+                        <div class="repair-status pending">접수됨</div>
+                        <div class="repair-content">
+                            <h4>보일러 점검</h4>
+                            <p>온수가 잘 안 나와요</p>
+                            <span class="repair-date">2025.01.18 요청</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="new-repair">
+                    <h3>새 수리 요청</h3>
+                    <div class="repair-categories">
+                        <button class="category-btn" onclick="selectRepairCategory('plumbing')">
+                            <span class="cat-icon">🚿</span>
+                            <span class="cat-label">배관/수도</span>
+                        </button>
+                        <button class="category-btn" onclick="selectRepairCategory('electric')">
+                            <span class="cat-icon">💡</span>
+                            <span class="cat-label">전기</span>
+                        </button>
+                        <button class="category-btn" onclick="selectRepairCategory('heating')">
+                            <span class="cat-icon">🔥</span>
+                            <span class="cat-label">난방/보일러</span>
+                        </button>
+                        <button class="category-btn" onclick="selectRepairCategory('door')">
+                            <span class="cat-icon">🚪</span>
+                            <span class="cat-label">도어/창문</span>
+                        </button>
+                        <button class="category-btn" onclick="selectRepairCategory('appliance')">
+                            <span class="cat-icon">🔌</span>
+                            <span class="cat-label">가전제품</span>
+                        </button>
+                        <button class="category-btn" onclick="selectRepairCategory('other')">
+                            <span class="cat-icon">📦</span>
+                            <span class="cat-label">기타</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="repair-form" id="repair-form" style="display: none;">
+                    <h3>수리 요청 작성</h3>
+                    <div class="form-group">
+                        <label>문제 설명</label>
+                        <textarea placeholder="어떤 문제가 있는지 자세히 설명해주세요"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>사진 첨부</label>
+                        <div class="photo-upload">
+                            <button class="upload-btn">📷 사진 추가</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>희망 방문 시간</label>
+                        <select>
+                            <option>평일 오전 (9시~12시)</option>
+                            <option>평일 오후 (12시~18시)</option>
+                            <option>주말 오전</option>
+                            <option>주말 오후</option>
+                        </select>
+                    </div>
+                    <button class="submit-btn" onclick="submitRepair()">수리 요청하기</button>
+                </section>
+            </main>
+        </div>
+
+        <!-- 생활 서비스 화면 -->
+        <div id="services-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2>생활 서비스</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <main class="main-content services-content">
+                <section class="service-banner">
+                    <div class="banner-content">
+                        <span class="banner-tag">첫 이용 혜택</span>
+                        <h3>청소 서비스 50% 할인</h3>
+                        <p>카카오 리빙 첫 이용 고객 대상</p>
+                    </div>
+                </section>
+
+                <section class="service-categories">
+                    <h3>서비스 카테고리</h3>
+                    <div class="service-grid">
+                        <button class="service-item" onclick="navigate('service-detail', {type: 'cleaning'})">
+                            <span class="service-icon">🧹</span>
+                            <span class="service-name">청소</span>
+                            <span class="service-price">₩49,000~</span>
+                        </button>
+                        <button class="service-item" onclick="navigate('service-detail', {type: 'moving'})">
+                            <span class="service-icon">🚚</span>
+                            <span class="service-name">이사</span>
+                            <span class="service-price">견적 요청</span>
+                        </button>
+                        <button class="service-item" onclick="navigate('service-detail', {type: 'interior'})">
+                            <span class="service-icon">🛋️</span>
+                            <span class="service-name">인테리어</span>
+                            <span class="service-price">상담 무료</span>
+                        </button>
+                        <button class="service-item" onclick="navigate('service-detail', {type: 'pest'})">
+                            <span class="service-icon">🐜</span>
+                            <span class="service-name">해충 방제</span>
+                            <span class="service-price">₩35,000~</span>
+                        </button>
+                        <button class="service-item" onclick="navigate('service-detail', {type: 'aircon'})">
+                            <span class="service-icon">❄️</span>
+                            <span class="service-name">에어컨 청소</span>
+                            <span class="service-price">₩45,000~</span>
+                        </button>
+                        <button class="service-item" onclick="navigate('service-detail', {type: 'storage'})">
+                            <span class="service-icon">📦</span>
+                            <span class="service-name">짐 보관</span>
+                            <span class="service-price">₩30,000/월~</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="recommended-services">
+                    <h3>추천 서비스</h3>
+                    <div class="recommend-list">
+                        <div class="recommend-card">
+                            <div class="recommend-image">🧹</div>
+                            <div class="recommend-content">
+                                <h4>입주 청소 패키지</h4>
+                                <p>새 집으로 이사할 때 필수!</p>
+                                <div class="recommend-meta">
+                                    <span class="rating">⭐ 4.9</span>
+                                    <span class="reviews">(2,847)</span>
+                                </div>
+                                <span class="recommend-price">₩89,000</span>
+                            </div>
+                        </div>
+                        <div class="recommend-card">
+                            <div class="recommend-image">🚚</div>
+                            <div class="recommend-content">
+                                <h4>원룸 이사 패키지</h4>
+                                <p>카카오T 이사와 함께</p>
+                                <div class="recommend-meta">
+                                    <span class="rating">⭐ 4.8</span>
+                                    <span class="reviews">(1,523)</span>
+                                </div>
+                                <span class="recommend-price">₩150,000~</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- 납부 내역 화면 -->
+        <div id="payment-history-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2>납부 내역</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <main class="main-content">
+                <section class="payment-summary">
+                    <div class="summary-stat">
+                        <span class="stat-label">총 납부 금액</span>
+                        <span class="stat-value">₩7,875,000</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-label">납부 횟수</span>
+                        <span class="stat-value">9회</span>
+                    </div>
+                </section>
+
+                <section class="history-filter">
+                    <button class="filter-btn active">전체</button>
+                    <button class="filter-btn">2025년</button>
+                    <button class="filter-btn">2024년</button>
+                </section>
+
+                <section class="history-list">
+                    <div class="history-month">
+                        <h4>2025년 1월</h4>
+                        <div class="history-item pending">
+                            <div class="history-date">01.25</div>
+                            <div class="history-info">
+                                <span class="history-type">월세 + 관리비</span>
+                                <span class="history-status">납부 예정</span>
+                            </div>
+                            <div class="history-amount">₩875,000</div>
+                        </div>
+                    </div>
+                    <div class="history-month">
+                        <h4>2024년 12월</h4>
+                        <div class="history-item completed">
+                            <div class="history-date">12.25</div>
+                            <div class="history-info">
+                                <span class="history-type">월세 + 관리비</span>
+                                <span class="history-status">납부 완료</span>
+                            </div>
+                            <div class="history-amount">₩875,000</div>
+                        </div>
+                    </div>
+                    <div class="history-month">
+                        <h4>2024년 11월</h4>
+                        <div class="history-item completed">
+                            <div class="history-date">11.25</div>
+                            <div class="history-info">
+                                <span class="history-type">월세 + 관리비</span>
+                                <span class="history-status">납부 완료</span>
+                            </div>
+                            <div class="history-amount">₩875,000</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- 마이페이지 -->
+        <div id="mypage-screen" class="screen">
+            <header class="sub-header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2>마이페이지</h2>
+                <div class="header-spacer"></div>
+            </header>
+
+            <main class="main-content">
+                <section class="profile-section">
+                    <div class="profile-card">
+                        <div class="profile-avatar large">👤</div>
+                        <div class="profile-info">
+                            <h3>김민수</h3>
+                            <p>minsu.kim@email.com</p>
+                            <span class="member-since">가입일: 2024.03.01</span>
+                        </div>
+                        <button class="edit-btn">편집</button>
+                    </div>
+                </section>
+
+                <section class="mypage-menu">
+                    <div class="menu-group">
+                        <h4>계정 관리</h4>
+                        <button class="menu-row">
+                            <span class="menu-icon">👤</span>
+                            <span class="menu-text">프로필 수정</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="menu-row">
+                            <span class="menu-icon">🔔</span>
+                            <span class="menu-text">알림 설정</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="menu-row">
+                            <span class="menu-icon">💳</span>
+                            <span class="menu-text">결제 수단 관리</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <div class="menu-group">
+                        <h4>서비스</h4>
+                        <button class="menu-row">
+                            <span class="menu-icon">📋</span>
+                            <span class="menu-text">이용 내역</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="menu-row">
+                            <span class="menu-icon">🎫</span>
+                            <span class="menu-text">쿠폰함</span>
+                            <span class="menu-badge">3</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="menu-row">
+                            <span class="menu-icon">❓</span>
+                            <span class="menu-text">고객센터</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <div class="menu-group">
+                        <h4>기타</h4>
+                        <button class="menu-row">
+                            <span class="menu-icon">📜</span>
+                            <span class="menu-text">이용약관</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="menu-row">
+                            <span class="menu-icon">🔒</span>
+                            <span class="menu-text">개인정보처리방침</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                        <button class="menu-row">
+                            <span class="menu-icon">ℹ️</span>
+                            <span class="menu-text">앱 정보</span>
+                            <span class="menu-version">v1.0.0</span>
+                            <span class="menu-arrow">›</span>
+                        </button>
+                    </div>
+                </section>
+
+                <button class="logout-btn" onclick="handleLogout()">로그아웃</button>
+            </main>
+        </div>
+
+        <!-- 알림 모달 -->
+        <div id="notification-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>알림</h3>
+                    <button class="close-btn" onclick="closeModal('notification-modal')">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="notification-full-list">
+                        <div class="noti-item unread">
+                            <span class="noti-icon">💰</span>
+                            <div class="noti-content">
+                                <h4>월세 납부일 알림</h4>
+                                <p>월세 납부일이 5일 남았습니다. 잊지 말고 납부해주세요!</p>
+                                <span class="noti-time">2시간 전</span>
+                            </div>
+                        </div>
+                        <div class="noti-item unread">
+                            <span class="noti-icon">🛡️</span>
+                            <div class="noti-content">
+                                <h4>등기부등본 확인 완료</h4>
+                                <p>정기 등기부등본 확인이 완료되었습니다. 이상 없음.</p>
+                                <span class="noti-time">오늘 09:00</span>
+                            </div>
+                        </div>
+                        <div class="noti-item unread">
+                            <span class="noti-icon">🔧</span>
+                            <div class="noti-content">
+                                <h4>수리 요청 접수</h4>
+                                <p>보일러 점검 요청이 접수되었습니다.</p>
+                                <span class="noti-time">어제</span>
+                            </div>
+                        </div>
+                        <div class="noti-item">
+                            <span class="noti-icon">✅</span>
+                            <div class="noti-content">
+                                <h4>월세 납부 완료</h4>
+                                <p>12월 월세가 정상 납부되었습니다.</p>
+                                <span class="noti-time">2024.12.25</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 결제 완료 모달 -->
+        <div id="payment-success-modal" class="modal">
+            <div class="modal-content success-modal">
+                <div class="success-icon">✅</div>
+                <h3>납부 완료</h3>
+                <p>월세가 정상적으로 납부되었습니다.</p>
+                <div class="success-details">
+                    <div class="success-row">
+                        <span>납부 금액</span>
+                        <span>₩875,000</span>
+                    </div>
+                    <div class="success-row">
+                        <span>결제 수단</span>
+                        <span>카카오페이</span>
+                    </div>
+                    <div class="success-row">
+                        <span>결제 일시</span>
+                        <span id="payment-datetime">2025.01.20 14:32</span>
+                    </div>
+                </div>
+                <button class="modal-btn" onclick="closeModal('payment-success-modal'); navigate('tenant-home')">확인</button>
+            </div>
+        </div>
+
+        <!-- 토스트 메시지 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

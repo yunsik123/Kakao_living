@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"C:\\\\Users\\\\신윤식\\\\Desktop\\\\kakao_living\\\\index.html\")",
+      "Bash(aws:*)"
+    ]
+  }
+}
